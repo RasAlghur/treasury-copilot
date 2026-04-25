@@ -1,0 +1,7 @@
+/target
+
+/tasks
+
+docker-compose.yml
+
+.env
