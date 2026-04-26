@@ -1,0 +1,25 @@
+CREATE DATABASE treasury_copilot;
+
+USE treasury_copilot;
+
+CREATE TABLE IF NOT EXISTS wallets (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  address VARCHAR(255) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  last_seen_signature VARCHAR(255) NULL,
+  last_seen_slot BIGINT NULL,
+  last_seen_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  wallet_id BIGINT NOT NULL,
+  signature VARCHAR(255) NOT NULL UNIQUE,
+  amount DECIMAL(30, 12) NULL,
+  from_address VARCHAR(255) NULL,
+  to_address VARCHAR(255) NULL,
+  token VARCHAR(64) NULL,
+  timestamp TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (wallet_id) REFERENCES wallets(id) ON DELETE CASCADE
+);

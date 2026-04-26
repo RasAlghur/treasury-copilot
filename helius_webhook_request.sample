@@ -1,0 +1,15 @@
+curl --request POST \
+  --url "https://api-mainnet.helius-rpc.com/v0/webhooks?api-key=${HELIUS_API_KEY}" \
+  --header "Content-Type: application/json" \
+  --data "$(cat <<JSON
+{
+  "webhookURL": "${WEBHOOK_URL}/webhooks/helius",
+  "accountAddresses": [
+    "${ACCOUNT}"
+  ],
+  "transactionTypes": ["ANY"],
+  "webhookType": "enhanced",
+  "authHeader": "${AUTH_HEADER}"
+}
+JSON
+)"
